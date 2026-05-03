@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ticket Validation</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      padding-top: 80px;
+      background: #0f172a;
+      color: white;
+    }
+    .valid { color: #22c55e; font-size: 40px; }
+    .invalid { color: #ef4444; font-size: 40px; }
+  </style>
+</head>
+<body>
+
+<h1>🎉 Birthday Ticket</h1>
+<h2 id="ticket"></h2>
+<p id="status"></p>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const ticket = params.get("id");
+
+  const validTickets = [
+    "BDAY001","BDAY002","BDAY003","BDAY004","BDAY005",
+    "BDAY006","BDAY007","BDAY008","BDAY009","BDAY010",
+    "BDAY011","BDAY012","BDAY013","BDAY014","BDAY015",
+    "BDAY016","BDAY017","BDAY018","BDAY019","BDAY020",
+    "BDAY021","BDAY022","BDAY023","BDAY024","BDAY025",
+    "BDAY026","BDAY027","BDAY028","BDAY029","BDAY030",
+    "BDAY031","BDAY032","BDAY033","BDAY034","BDAY035",
+    "BDAY036","BDAY037","BDAY038","BDAY039","BDAY040",
+    "BDAY041","BDAY042","BDAY043","BDAY044","BDAY045",
+    "BDAY046","BDAY047","BDAY048","BDAY049","BDAY050"
+  ];
+
+  document.getElementById("ticket").innerText = "Ticket ID: " + ticket;
+
+  if (validTickets.includes(ticket)) {
+    document.getElementById("status").innerHTML = "✅ VALID";
+    document.getElementById("status").className = "valid";
+  } else {
+    document.getElementById("status").innerHTML = "❌ INVALID";
+    document.getElementById("status").className = "invalid";
+  }
+</script>
+
+</body>
+</html>
